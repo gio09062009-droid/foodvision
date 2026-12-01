@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "dataNature": {
+      "isDemo": true,
+      "disclaimer": "Datos de demostración. El restaurante, los precios, los alérgenos y las reseñas son ficticios. Las reseñas son demostrativas y no corresponden a opiniones de clientes reales. Los alérgenos no deben usarse para decisiones alimentarias reales.",
+      "priceNotice": "Todos los precios de esta beta son ficticios y se usan únicamente para demostrar la interfaz.",
+      "allergenNotice": "Ingredientes y alérgenos son datos de demostración; no deben usarse para decisiones alimentarias reales."
+    },
+    "reviewRatingRange": [
+      1,
+      5
+    ],
+    "statusLegend": {
+      "pending": "Sin archivo inspeccionado. Regla para la web: mostrar solo el póster, sin visor 3D ni AR.",
+      "source_verified": "Licencia y archivo de origen inspeccionados; falta el GLB final y su validación. Regla para la web: mostrar solo el póster.",
+      "validated": "El GLB final pasó todas las validaciones. Único estado que habilita el visor 3D y, si el dispositivo lo permite, AR."
+    },
+    "modelBudget": {
+      "maxGlbBytes": 1500000,
+      "maxTriangles": 10000,
+      "maxTextureSizePx": 1024,
+      "maxMaterials": 2,
+      "units": {
+        "maxGlbBytes": "bytes",
+        "maxTriangles": "triangles",
+        "maxTextureSizePx": "pixels per texture dimension",
+        "maxMaterials": "materials"
+      }
+    },
+    "scaleCheck": {
+      "referenceAxis": "realWidthCm se compara con la mayor extensión horizontal (X o Z) del GLB final, medida en metros.",
+      "tolerancePct": 15,
+      "plausibleRealWidthCm": [
+        5,
+        60
+      ],
+      "referenceMeaning": "realWidthCm es el ancho físico objetivo del plato para el GLB FINAL; no es una instrucción de escalado. Se compara con max(sizeX, sizeZ) del GLB final convertido a centímetros.",
+      "targetsAreProvisional": true
+    },
+    "arNotes": [
+      "ar.intent describe nuestro objetivo (mesa); no es un atributo de model-viewer. ar-placement='floor' significa superficie horizontal (la otra opción es 'wall'); no existe un valor 'table'. Una mesa sirve solo si la plataforma la detecta como superficie horizontal.",
+      "ar-scale='fixed' impide escalar con los dedos en AR y fija el modelo al 100 % de su propio tamaño. No calcula ni corrige el tamaño: el GLB debe estar exportado a escala real (glTF usa metros). realWidthCm solo es una referencia para validar.",
+      "ar-modes es una lista priorizada. Con 'quick-look', model-viewer genera el USDZ para iOS al vuelo; hay que probarlo en un iPhone real.",
+      "La disponibilidad de AR no se guarda aquí: se decide en el dispositivo con canActivateAR. Sin AR, visor 3D; sin GLB validado, póster.",
+      "El botón AR solo debe mostrarse cuando model-viewer indique que puede activar AR en ese dispositivo; no inferir compatibilidad a partir de los datos del menú."
+    ],
+    "modelWorkflow": {
+      "pending": "No se inspeccionó el archivo 3D; mostrar póster únicamente.",
+      "source_verified": "Se inspeccionaron el archivo fuente y la evidencia de licencia; todavía no existe un GLB final aprobado. Mostrar póster únicamente.",
+      "validated": "El GLB final pasó la validación técnica documentada. Habilitar visor 3D; ofrecer AR solo si el dispositivo informa compatibilidad."
+    }
+  },
+  "restaurant": {
+    "name": "Aurea Bistró",
+    "tagline": "Cocina de autor, a la mesa en 3D",
+    "currency": "PYG",
+    "locale": "es-PY"
+  },
+  "categories": [
+    {
+      "id": "hamburguesas",
+      "name": "Hamburguesas",
+      "order": 1
+    },
+    {
+      "id": "pizzas",
+      "name": "Pizzas",
+      "order": 2
+    },
+    {
+      "id": "pastas",
+      "name": "Pastas",
+      "order": 3
+    }
+  ],
+  "dishes": [
+    {
+      "id": "burger-aurea",
+      "categoryId": "hamburguesas",
+      "name": "Burger Aurea",
+      "description": "Carne de res jugosa a la plancha, queso cheddar fundido y vegetales frescos en pan brioche tostado.",
+      "price": 38000,
+      "ingredients": [
+        "Pan brioche",
+        "Carne de res 180 g",
+        "Queso cheddar",
+        "Lechuga",
+        "Tomate",
+        "Salsa de la casa"
+      ],
+      "allergens": [
+        "gluten",
+        "lácteos",
+        "huevo"
+      ],
+      "tags": [
+        "clásico",
+        "más pedido"
+      ],
+      "reviews": [
+        {
+          "author": "Camila R.",
+          "rating": 5,
+          "comment": "La carne estaba en su punto y el pan, tostado justo.",
+          "date": "2026-11-08",
+          "demo": true
+        },
+        {
+          "author": "Tomás G.",
+          "rating": 4,
+          "comment": "Muy buena, la salsa de la casa marca la diferencia.",
+          "date": "2026-11-15",
+          "demo": true
+        }
+      ],
+      "media": {
+        "poster": "assets/posters/burger-aurea.webp",
+        "model": {
+          "status": "source_verified",
+          "src": "assets/models/burger-aurea.glb",
+          "alt": "Modelo 3D de la Burger Aurea: hamburguesa con queso y vegetales",
+          "realWidthCm": 11,
+          "ar": {
+            "intent": "tabletop",
+            "modelViewer": {
+              "ar-modes": "webxr scene-viewer quick-look",
+              "ar-placement": "floor",
+              "ar-scale": "fixed"
+            }
+          },
+          "source": {
+            "pack": "KayKit : Restaurant Bits",
+            "packVersion": "1.0",
+            "author": "Kay Lousberg",
+            "authorUrl": "https://www.kaylousberg.com",
+            "originUrl": "https://kaylousberg.itch.io/restaurant-bits",
+            "repositoryUrl": "https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0",
+            "repositoryCommit": "153c8a7535b48237854cb54ff6890679f8c574d1",
+            "originalFile": "addons/kaykit_restaurant_bits/Assets/gltf/food_burger.gltf",
+            "license": "CC0-1.0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "verifiedOn": "2026-12-01",
+            "evidence": [
+              "LICENSE.txt del repositorio, en ese commit, declara CC0 y dice que acreditar al autor no es obligatorio.",
+              "README.md del mismo repositorio indica CC0 1.0 Universal.",
+              "La página del autor en itch.io muestra la licencia Creative Commons Zero v1.0 Universal (consulta del buscador)."
+            ],
+            "fileHashes": {
+              "food_burger.gltf": "1d2f6b52ead42cb513f5ae7a71b56a98286c68035518b746857abd95ecdf28f6",
+              "food_burger.bin": "449ac7849b4bfb2dac8858d8c54435bd452a6115b5c1393cb555357cc5b1c861",
+              "restaurantbits_texture.png": "1bfff8f880c5e5e1b793bc46fa1f91149b7f70766174a817b3d5962495c5e40f"
+            }
+          },
+          "attribution": {
+            "required": false,
+            "text": "Modelo 3D: Kay Lousberg (KayKit Restaurant Bits), licencia CC0.",
+            "sourceUrl": "https://kaylousberg.itch.io/restaurant-bits",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          },
+          "sourceInspection": {
+            "inspectedOn": "2026-12-01",
+            "tools": [
+              "lectura directa del glTF",
+              "gltf-transform inspect"
+            ],
+            "triangles": 1622,
+            "materials": 1,
+            "textureSizePx": [
+              1024,
+              1024
+            ],
+            "geometryBytes": 62308,
+            "textureBytes": 21070,
+            "boundsM": {
+              "min": [
+                -0.475,
+                0,
+                -0.475
+              ],
+              "max": [
+                0.475,
+                0.8572,
+                0.475
+              ],
+              "sizeM": [
+                0.95,
+                0.8572,
+                0.95
+              ]
+            },
+            "note": "Medido en los archivos de origen (glTF, .bin y PNG), no en un GLB final. Las unidades glTF son metros: sin reescalar mide 0,95 m de ancho."
+          },
+          "validation": {
+            "checkedOn": null,
+            "tool": null,
+            "results": null,
+            "requirements": {
+              "glbMustBeSelfContained": true,
+              "khronosValidatorErrors": 0,
+              "centeredOnOrigin": true,
+              "baseAtYZero": true,
+              "scaleWithinTolerance": true
+            }
+          },
+          "targetWidthStatus": "provisional",
+          "targetWidthNote": "Medida objetivo de diseño, todavía no contrastada con un plato físico real."
+        }
+      }
+    },
+    {
+      "id": "margherita-aurea",
+      "categoryId": "pizzas",
+      "name": "Margherita Aurea",
+      "description": "Masa de fermentación lenta con tomate italiano, mozzarella fresca y albahaca recién cortada.",
+      "price": 46000,
+      "ingredients": [
+        "Masa de fermentación lenta",
+        "Salsa de tomate",
+        "Mozzarella",
+        "Albahaca",
+        "Aceite de oliva"
+      ],
+      "allergens": [
+        "gluten",
+        "lácteos"
+      ],
+      "tags": [
+        "vegetariana"
+      ],
+      "reviews": [
+        {
+          "author": "Lucía M.",
+          "rating": 5,
+          "comment": "Masa liviana y bien aireada. La mejor margherita del barrio.",
+          "date": "2026-11-10",
+          "demo": true
+        },
+        {
+          "author": "Diego P.",
+          "rating": 4,
+          "comment": "Muy rica, aunque me hubiera gustado un poco más de albahaca.",
+          "date": "2026-11-19",
+          "demo": true
+        }
+      ],
+      "media": {
+        "poster": "assets/posters/margherita-aurea.webp",
+        "model": {
+          "status": "pending",
+          "src": "assets/models/margherita-aurea.glb",
+          "alt": "Modelo 3D de la pizza Margherita Aurea",
+          "realWidthCm": 30,
+          "ar": {
+            "intent": "tabletop",
+            "modelViewer": {
+              "ar-modes": "webxr scene-viewer quick-look",
+              "ar-placement": "floor",
+              "ar-scale": "fixed"
+            }
+          },
+          "source": null,
+          "attribution": null,
+          "sourceInspection": null,
+          "validation": {
+            "checkedOn": null,
+            "tool": null,
+            "results": null
+          },
+          "candidates": [
+            {
+              "pack": "Food Kit",
+              "packVersion": "2.0",
+              "author": "Kenney",
+              "originUrl": "https://kenney.nl/assets/food-kit",
+              "license": "CC0-1.0",
+              "licenseCheck": {
+                "status": "pack_page_checked",
+                "checkedOn": "2026-12-01",
+                "evidence": [
+                  "La página kenney.nl/assets/food-kit muestra licencia Creative Commons CC0.",
+                  "La página del pack en itch.io indica CC0 1.0 Universal y atribución no obligatoria."
+                ]
+              },
+              "note": "La descripción del pack menciona hamburguesa y pizza, y avisa de que algunas comidas vienen separadas en partes. No se descargó ni se abrió el archivo: faltan nombre de archivo, triángulos, peso, dimensiones y aspecto."
+            }
+          ],
+          "targetWidthStatus": "provisional",
+          "targetWidthNote": "Medida objetivo de diseño, todavía no contrastada con un plato físico real."
+        }
+      }
+    },
+    {
+      "id": "spaghetti-pomodoro",
+      "categoryId": "pastas",
+      "name": "Spaghetti al Pomodoro",
+      "description": "Spaghetti al dente con salsa de tomate cocida a fuego lento, albahaca fresca y parmesano.",
+      "price": 42000,
+      "ingredients": [
+        "Spaghetti",
+        "Tomate",
+        "Ajo",
+        "Albahaca",
+        "Parmesano",
+        "Aceite de oliva"
+      ],
+      "allergens": [
+        "gluten",
+        "lácteos"
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "reviews": [
+        {
+          "author": "Valentina S.",
+          "rating": 5,
+          "comment": "Pasta al dente y salsa con sabor casero.",
+          "date": "2026-11-12",
+          "demo": true
+        },
+        {
+          "author": "Martín A.",
+          "rating": 4,
+          "comment": "Porción generosa y bien servida.",
+          "date": "2026-11-22",
+          "demo": true
+        }
+      ],
+      "media": {
+        "poster": "assets/posters/spaghetti-pomodoro.webp",
+        "model": {
+          "status": "pending",
+          "src": "assets/models/spaghetti-pomodoro.glb",
+          "alt": "Modelo 3D de un plato de spaghetti al pomodoro",
+          "realWidthCm": 24,
+          "ar": {
+            "intent": "tabletop",
+            "modelViewer": {
+              "ar-modes": "webxr scene-viewer quick-look",
+              "ar-placement": "floor",
+              "ar-scale": "fixed"
+            }
+          },
+          "source": null,
+          "attribution": null,
+          "sourceInspection": null,
+          "validation": {
+            "checkedOn": null,
+            "tool": null,
+            "results": null
+          },
+          "candidates": [
+            {
+              "pack": "Food Kit",
+              "packVersion": "2.0",
+              "author": "Kenney",
+              "originUrl": "https://kenney.nl/assets/food-kit",
+              "license": "CC0-1.0",
+              "licenseCheck": {
+                "status": "pack_page_checked",
+                "checkedOn": "2026-12-01",
+                "evidence": [
+                  "La página kenney.nl/assets/food-kit muestra licencia Creative Commons CC0.",
+                  "La página del pack en itch.io indica CC0 1.0 Universal y atribución no obligatoria."
+                ]
+              },
+              "note": "No se confirmó que el pack incluya un plato de pasta."
+            },
+            {
+              "pack": "Low Poly Food Pack",
+              "packVersion": null,
+              "author": "Quaternius",
+              "originUrl": "https://opengameart.org/content/low-poly-food-pack",
+              "license": "no verificada",
+              "licenseCheck": {
+                "status": "needs_check",
+                "checkedOn": null,
+                "evidence": [
+                  "Un fragmento de búsqueda de OpenGameArt (node/126978) lista CC0, pero la página del pack no pudo abrirse (el sitio bloquea el acceso automatizado) y no se confirmó que sea la misma ficha."
+                ]
+              },
+              "note": "El descargable (ultimate_food_pack_by_quaternius.zip) viene en FBX, OBJ y Blend, así que habría que convertirlo a GLB. No se confirmó que incluya pasta."
+            }
+          ],
+          "targetWidthStatus": "provisional",
+          "targetWidthNote": "Medida objetivo de diseño, todavía no contrastada con un plato físico real."
+        }
+      }
+    }
+  ]
+}
