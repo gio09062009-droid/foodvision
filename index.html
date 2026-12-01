@@ -1,1 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="FoodVision: explorá un menú digital de demostración con una experiencia preparada para 3D y realidad aumentada.">
+  <title>FoodVision · Aurea Bistró</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f5ef;
+      --paper: #fffefa;
+      --ink: #20231f;
+      --muted: #77796f;
+      --line: #e9e5d9;
+      --green: #315d42;
+      --green-dark: #234832;
+      --lime: #d8e9a7;
+      --gold: #c79a4b;
+      --shadow: 0 18px 55px rgba(42, 47, 35, .09);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(247,245,239,.88); border-bottom: 1px solid rgba(233,229,217,.8);
+    }
+    .nav {
+      width: min(1160px, calc(100% - 36px)); margin: auto; height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; letter-spacing: -.7px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center;
+      color: #fff; background: var(--green); font-size: 19px; box-shadow: 0 7px 18px #315d4233;
+    }
+    .brand span:last-child { font-size: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #55594f; font-size: 14px; font-weight: 650; }
+    .nav-links a:hover { color: var(--green); }
+    .cart-button {
+      border: 0; border-radius: 999px; padding: 11px 16px; color: white;
+      background: var(--green); font-weight: 750; display: flex; align-items: center; gap: 9px;
+    }
+    .cart-count { min-width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--green-dark); font-size: 12px; }
+    .hero {
+      width: min(1160px, calc(100% - 36px)); margin: 32px auto 58px; min-height: 440px;
+      background: #e9eddf; border-radius: 32px; overflow: hidden; position: relative;
+      display: grid; grid-template-columns: 1.05fr .95fr; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { padding: clamp(30px, 6vw, 76px); position: relative; z-index: 2; }
+    .eyebrow { color: var(--green); text-transform: uppercase; font-size: 11px; letter-spacing: 2.1px; font-weight: 850; }
+    h1 { margin: 16px 0 18px; max-width: 560px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(43px, 6.2vw, 72px); line-height: .99; letter-spacing: -2.5px; font-weight: 500; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .hero-copy p { color: #5f675b; max-width: 440px; font-size: 16px; line-height: 1.75; margin: 0 0 27px; }
+    .primary-link { display: inline-flex; align-items: center; gap: 12px; background: var(--green); color: #fff; padding: 14px 20px; border-radius: 999px; font-weight: 750; box-shadow: 0 8px 20px #315d4230; }
+    .primary-link:hover, .cart-button:hover { background: var(--green-dark); }
+    .hero-art { min-height: 390px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .hero-orbit { position: absolute; width: min(390px, 85%); aspect-ratio: 1; border: 1px solid #b6c4a4; border-radius: 50%; }
+    .hero-orbit:before, .hero-orbit:after { content:""; position:absolute; border:1px solid #cbd5bd; border-radius:50%; inset: 28px; }
+    .hero-orbit:after { inset: 58px; }
+    .hero-food {
+      width: min(340px, 78%); aspect-ratio: 1; border-radius: 50%; display:grid; place-items:center;
+      background: radial-gradient(circle at 40% 32%, #fffef4, #e7ddc4 68%, #d3c7a9);
+      box-shadow: 0 30px 55px #43513c30, inset 0 5px 12px #fff;
+      font-size: clamp(125px, 21vw, 210px); transform: rotate(-9deg); position:relative;
+    }
+    .hero-food:after { content:""; position:absolute; inset: 14px; border: 2px solid #fff9; border-radius:50%; }
+    .floating-note { position:absolute; right: 8%; bottom: 12%; padding: 12px 16px; border-radius: 15px; background:#fffefa; box-shadow:var(--shadow); font-size:12px; font-weight:750; color:var(--green); }
+    .section { width: min(1160px, calc(100% - 36px)); margin: 0 auto 76px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom: 24px; }
+    .section-head h2 { margin: 5px 0 0; font-family: Georgia,serif; font-size: clamp(32px,4vw,45px); line-height:1.1; font-weight:500; letter-spacing:-1px; }
+    .section-head p { color:var(--muted); margin:0; max-width:340px; font-size:14px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 0 0 22px; }
+    .filter {
+      border:1px solid var(--line); background:var(--paper); color:#62665c; padding:10px 16px; border-radius:999px; font-size:13px; font-weight:700;
+    }
+    .filter.active { background:var(--green); border-color:var(--green); color:white; }
+    .search { margin-left:auto; width:min(260px,100%); border:1px solid var(--line); border-radius:999px; background:var(--paper); padding:11px 16px; outline:none; color:var(--ink); }
+    .search:focus { border-color:var(--green); box-shadow:0 0 0 3px #315d4218; }
+    .dish-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+    .dish-card { background:var(--paper); border:1px solid #eeeade; border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 28px #323a2710; transition:transform .2s, box-shadow .2s; }
+    .dish-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+    .dish-visual { min-height:220px; display:grid; place-items:center; position:relative; overflow:hidden; background:radial-gradient(circle at 50% 45%,#fffef7 0,#f0eddf 62%,#e8e5d8 100%); }
+    .dish-visual:before { content:""; position:absolute; width:190px; height:190px; border-radius:50%; border:1px solid #d9d5c7; box-shadow:0 0 0 13px #fff7, 0 0 0 14px #d9d5c7; }
+    .dish-emoji { z-index:1; font-size:112px; filter:drop-shadow(0 14px 10px #3a3a2922); transform:rotate(-7deg); }
+    .dish-tag { position:absolute; top:15px; left:15px; z-index:2; background:#fffefaeb; border:1px solid #eeeade; padding:7px 11px; border-radius:999px; font-size:10px; letter-spacing:.6px; text-transform:uppercase; font-weight:850; color:var(--green); }
+    .dish-body { padding:20px; }
+    .dish-meta { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .dish-meta h3 { margin:0; font-family:Georgia,serif; font-size:23px; font-weight:500; letter-spacing:-.4px; }
+    .price { white-space:nowrap; color:var(--green); font-weight:850; font-size:15px; }
+    .rating { color:#8b7546; font-size:12px; margin:9px 0 10px; }
+    .dish-description { color:var(--muted); font-size:13px; min-height:60px; margin:0 0 17px; }
+    .card-actions { display:flex; gap:9px; }
+    .detail-button, .add-button { border-radius:999px; padding:11px 14px; font-size:12px; font-weight:800; }
+    .detail-button { flex:1; border:1px solid var(--line); background:transparent; color:#4f554b; }
+    .add-button { border:1px solid var(--green); background:var(--green); color:#fff; }
+    .detail-button:hover { border-color:var(--green); color:var(--green); }
+    .add-button:hover { background:var(--green-dark); }
+    .experience {
+      background:var(--green); color:#fff; border-radius:30px; padding:clamp(28px,5vw,56px);
+      display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; overflow:hidden; position:relative;
+    }
+    .experience:after { content:""; position:absolute; width:360px; height:360px; border:1px solid #ffffff20; border-radius:50%; right:-90px; top:-160px; box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08; }
+    .experience h2 { font-family:Georgia,serif; font-size:clamp(32px,4vw,48px); line-height:1.05; font-weight:500; margin:10px 0 15px; }
+    .experience p { color:#e0e9df; max-width:470px; font-size:14px; line-height:1.8; margin:0; }
+    .experience-art { min-height:190px; display:grid; place-items:center; font-size:clamp(85px,15vw,150px); position:relative; z-index:1; }
+    .status-list { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+    .status-pill { border:1px solid #ffffff35; color:#eff4e8; padding:8px 12px; border-radius:999px; font-size:11px; font-weight:750; }
+    .demo-banner { background:#f2ead6; color:#6d572e; border:1px solid #e6d7b5; border-radius:14px; padding:13px 16px; font-size:12px; line-height:1.6; margin-top:18px; }
+    .footer { border-top:1px solid var(--line); padding:28px 18px 40px; color:var(--muted); font-size:12px; }
+    .footer-inner { width:min(1160px,100%); margin:auto; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .modal-backdrop { position:fixed; inset:0; z-index:50; background:#1720178c; display:none; place-items:center; padding:18px; }
+    .modal-backdrop.open { display:grid; }
+    .modal { width:min(520px,100%); max-height:min(86vh,760px); overflow:auto; background:var(--paper); border-radius:26px; padding:26px; box-shadow:0 30px 100px #0004; }
+    .modal-top { display:flex; justify-content:space-between; align-items:start; gap:15px; }
+    .modal h3 { font:500 30px/1.1 Georgia,serif; margin:0; }
+    .close { border:0; width:36px; height:36px; border-radius:50%; background:#f0eee6; font-size:20px; }
+    .modal-emoji { text-align:center; font-size:100px; padding:15px; background:#f0eee6; border-radius:18px; margin:18px 0; }
+    .modal p, .modal li { color:var(--muted); font-size:13px; line-height:1.7; }
+    .modal h4 { margin:17px 0 6px; font-size:13px; }
+    .modal .add-button { width:100%; padding:14px; margin-top:10px; }
+    .cart-line { display:flex; justify-content:space-between; gap:15px; padding:12px 0; border-bottom:1px solid var(--line); font-size:13px; }
+    .cart-total { display:flex; justify-content:space-between; font-weight:850; margin:18px 0; }
+    .empty { text-align:center; padding:35px 10px; color:var(--muted); }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:80; background:#202b22; color:#fff; border-radius:999px; padding:12px 18px; font-size:13px; box-shadow:var(--shadow); transition:.25s; white-space:nowrap; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width:800px) {
+      .hero { grid-template-columns:1fr; margin-top:18px; }
+      .hero-copy { padding-bottom:10px; }
+      .hero-art { min-height:270px; }
+      .hero-food { width:230px; font-size:135px; }
+      .hero-orbit { width:270px; }
+      .dish-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .experience { grid-template-columns:1fr; gap:0; }
+      .experience-art { min-height:130px; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:540px) {
+      .nav { height:64px; width:calc(100% - 26px); }
+      .brand span:last-child { font-size:18px; }
+      .cart-button { padding:9px 12px; font-size:12px; }
+      .hero, .section { width:calc(100% - 26px); }
+      .hero { border-radius:24px; }
+      h1 { font-size:49px; }
+      .section { margin-bottom:56px; }
+      .section-head { display:block; }
+      .section-head p { margin-top:10px; }
+      .dish-grid { grid-template-columns:1fr; gap:15px; }
+      .dish-visual { min-height:205px; }
+      .dish-description { min-height:0; }
+      .search { margin-left:0; flex:1 1 100%; width:100%; }
+      .filter { padding:9px 12px; }
+      .footer-inner { display:block; }
+      .footer-inner span { display:block; margin:5px 0; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="FoodVision inicio"><span class="brand-mark">✦</span><span>FoodVision</span></a>
+      <div class="nav-links"><a href="#menu">Menú</a><a href="#experiencia">Experiencia 3D + AR</a><a href="#sobre">Sobre la beta</a></div>
+      <button class="cart-button" id="open-cart" type="button">Mi pedido <span class="cart-count" id="cart-count">0</span></button>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Una nueva forma de elegir</div>
+        <h1 id="hero-title">Tu próximo plato, <em>más cerca.</em></h1>
+        <p>Explorá una carta digital pensada para que cada plato se vea tan tentador como en la mesa. Elegí, descubrí sus ingredientes y prepará tu pedido.</p>
+        <a class="primary-link" href="#menu">Explorar el menú <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit"></div><div class="hero-food">🍔</div>
+        <div class="floating-note">Hecho para descubrir ✦</div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <div><div class="eyebrow">Aurea Bistró · Carta de demostración</div><h2>Algo rico te espera.</h2></div>
+        <p>Elegí una categoría, conocé cada plato y agregá tus favoritos al pedido de prueba.</p>
+      </div>
+      <div class="toolbar" id="filters" aria-label="Filtrar platos">
+        <button class="filter active" data-category="all" type="button">Todo</button>
+        <button class="filter" data-category="hamburguesas" type="button">Hamburguesas</button>
+        <button class="filter" data-category="pizzas" type="button">Pizzas</button>
+        <button class="filter" data-category="pastas" type="button">Pastas</button>
+        <input class="search" id="search" type="search" placeholder="Buscar un plato..." aria-label="Buscar un plato">
+      </div>
+      <div class="dish-grid" id="dish-grid" aria-live="polite">
+        <p>Cargando el menú...</p>
+      </div>
+      <div class="demo-banner"><strong>Beta de demostración:</strong> Aurea Bistró, los precios, los ingredientes, los alérgenos y las reseñas son datos ficticios. El pedido no se envía a ningún restaurante ni genera un pago.</div>
+    </section>
+
+    <section class="section" id="experiencia">
+      <div class="experience">
+        <div>
+          <div class="eyebrow" style="color:#d8e9a7">FoodVision Lab</div>
+          <h2>La carta está lista para dar el salto al espacio.</h2>
+          <p>Estamos preparando la experiencia de modelos 3D y realidad aumentada. Se activará plato por plato cuando cada modelo esté inspeccionado, optimizado y validado en dispositivos reales.</p>
+          <div class="status-list"><span class="status-pill">✦ Menú interactivo activo</span><span class="status-pill">◌ Modelos 3D en preparación</span><span class="status-pill">◌ AR pendiente de pruebas</span></div>
+        </div>
+        <div class="experience-art" aria-hidden="true">📱✨</div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="section-head">
+        <div><div class="eyebrow">Transparencia primero</div><h2>Una beta honesta.</h2></div>
+        <p>Esta versión prueba el menú, los detalles de cada plato y el pedido local. Todavía no procesa órdenes reales.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner"><span><strong>FoodVision</strong> · Prototipo independiente</span><span>Experiencia de demostración · © 2026</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top"><h3 id="modal-title">Detalle del plato</h3><button class="close" id="close-modal" type="button" aria-label="Cerrar">×</button></div>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    const money = new Intl.NumberFormat("es-PY", { style: "currency", currency: "PYG", maximumFractionDigits: 0 });
+    const emojiById = { "burger-aurea": "🍔", "margherita-aurea": "🍕", "spaghetti-pomodoro": "🍝" };
+    const state = { dishes: [], category: "all", search: "", cart: [] };
+    const grid = document.querySelector("#dish-grid");
+    const modalBackdrop = document.querySelector("#modal-backdrop");
+    const modalContent = document.querySelector("#modal-content");
+    const toast = document.querySelector("#toast");
+
+    function notify(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+    function average(reviews = []) {
+      if (!reviews.length) return "Sin reseñas";
+      return (reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length).toFixed(1);
+    }
+    function filteredDishes() {
+      return state.dishes.filter(dish => {
+        const matchesCategory = state.category === "all" || dish.categoryId === state.category;
+        const query = state.search.trim().toLocaleLowerCase("es");
+        const matchesSearch = !query || `${dish.name} ${dish.description} ${dish.ingredients.join(" ")}`.toLocaleLowerCase("es").includes(query);
+        return matchesCategory && matchesSearch;
+      });
+    }
+    function renderDishes() {
+      const dishes = filteredDishes();
+      if (!dishes.length) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1">No encontramos platos con esa búsqueda.</div>';
+        return;
+      }
+      grid.innerHTML = dishes.map(dish => `
+        <article class="dish-card">
+          <div class="dish-visual">
+            <span class="dish-tag">${dish.tags?.[0] ?? "De la casa"}</span>
+            <span class="dish-emoji" aria-hidden="true">${emojiById[dish.id] ?? "🍽️"}</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-meta"><h3>${dish.name}</h3><span class="price">${money.format(dish.price)}</span></div>
+            <div class="rating">★ ${average(dish.reviews)} <span style="color:#999">· ${dish.reviews.length} opiniones de muestra</span></div>
+            <p class="dish-description">${dish.description}</p>
+            <div class="card-actions">
+              <button class="detail-button" data-detail="${dish.id}" type="button">Ver detalles</button>
+              <button class="add-button" data-add="${dish.id}" type="button">＋ Agregar</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+    function addToCart(id) {
+      const dish = state.dishes.find(item => item.id === id);
+      if (!dish) return;
+      const found = state.cart.find(item => item.id === id);
+      if (found) found.quantity += 1;
+      else state.cart.push({ id, quantity: 1 });
+      updateCartCount();
+      notify(`${dish.name} agregado al pedido de prueba`);
+    }
+    function updateCartCount() {
+      document.querySelector("#cart-count").textContent = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+    function openDetails(id) {
+      const dish = state.dishes.find(item => item.id === id);
+      if (!dish) return;
+      const reviews = dish.reviews.map(review => `<li><strong>${review.author}</strong> · ${"★".repeat(review.rating)}<br>${review.comment}<br><small>${review.date} · reseña ficticia</small></li>`).join("");
+      modalContent.innerHTML = `
+        <div class="modal-emoji" aria-hidden="true">${emojiById[dish.id] ?? "🍽️"}</div>
+        <div class="dish-meta"><span class="price">${money.format(dish.price)}</span><span class="rating">★ ${average(dish.reviews)}</span></div>
+        <p>${dish.description}</p>
+        <h4>Ingredientes</h4><p>${dish.ingredients.join(" · ")}</p>
+        <h4>Alérgenos declarados (dato ficticio)</h4><p>${dish.allergens?.join(" · ") || "No especificados"}</p>
+        <h4>Opiniones de demostración</h4><ul>${reviews}</ul>
+        <p><strong>Experiencia 3D / AR:</strong> este plato todavía no tiene un modelo GLB final validado. Por ahora mostramos la ilustración de demostración.</p>
+        <button class="add-button" data-add="${dish.id}" type="button">Agregar al pedido · ${money.format(dish.price)}</button>`;
+      modalBackdrop.classList.add("open");
+      document.querySelector("#close-modal").focus();
+    }
+    function openCart() {
+      const lines = state.cart.map(item => {
+        const dish = state.dishes.find(d => d.id === item.id);
+        return `<div class="cart-line"><span>${dish.name} × ${item.quantity}</span><strong>${money.format(dish.price * item.quantity)}</strong></div>`;
+      }).join("");
+      const total = state.cart.reduce((sum, item) => {
+        const dish = state.dishes.find(d => d.id === item.id);
+        return sum + dish.price * item.quantity;
+      }, 0);
+      modalContent.innerHTML = `<h3 style="margin:18px 0 8px">Tu pedido de prueba</h3>${lines || '<div class="empty">Todavía no agregaste ningún plato.</div>'}
+        <div class="cart-total"><span>Total de demostración</span><span>${money.format(total)}</span></div>
+        <p>Este pedido solo se guarda temporalmente en esta página. No se envía al restaurante ni procesa pagos.</p>
+        <button class="add-button" id="finish-demo" type="button" ${state.cart.length ? "" : "disabled"}>Finalizar demostración</button>
+        <button class="detail-button" id="clear-cart" type="button" style="width:100%;margin-top:9px">Vaciar pedido</button>`;
+      modalBackdrop.classList.add("open");
+    }
+    document.querySelector("#filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      state.category = button.dataset.category;
+      document.querySelectorAll(".filter").forEach(el => el.classList.toggle("active", el === button));
+      renderDishes();
+    });
+    document.querySelector("#search").addEventListener("input", event => {
+      state.search = event.target.value;
+      renderDishes();
+    });
+    document.addEventListener("click", event => {
+      const add = event.target.closest("[data-add]");
+      const detail = event.target.closest("[data-detail]");
+      if (add) addToCart(add.dataset.add);
+      if (detail) openDetails(detail.dataset.detail);
+      if (event.target.id === "finish-demo") {
+        state.cart = []; updateCartCount(); modalBackdrop.classList.remove("open");
+        notify("¡Demostración completada! No se envió ninguna orden.");
+      }
+      if (event.target.id === "clear-cart") { state.cart = []; updateCartCount(); openCart(); }
+    });
+    document.querySelector("#open-cart").addEventListener("click", openCart);
+    document.querySelector("#close-modal").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") modalBackdrop.classList.remove("open"); });
+
+    try {
+      const response = await fetch("./menu.json", { cache: "no-store" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (!Array.isArray(data.dishes)) throw new Error("El menú no contiene una lista de platos.");
+      state.dishes = data.dishes;
+      renderDishes();
+    } catch (error) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">No se pudo cargar menu.json. Revisá que esté en la misma carpeta que index.html.</div>';
+      console.error("FoodVision:", error);
+    }
+  </script>
+</body>
+</html>
